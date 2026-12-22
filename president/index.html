@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101b35">
+<title>부탁이에요 대통령님</title>
+<meta name="description" content="다이어트 콜라 한 캔에 국정 지지도가 걸렸다. 도람프 대통령의 비서관으로 5일을 버텨 보세요!">
+<link rel="license" href="licenses.txt">
+<link rel="icon" href="index.icon.png">
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#101b35;color:#fff8e8}
+body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overscroll-behavior:none}
+#canvas{display:block;width:100%;height:100%;touch-action:none;outline:0}
+#loading{position:fixed;inset:0;display:grid;overflow:auto;place-items:center;
+  padding:max(18px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));
+  background:radial-gradient(ellipse at 50% 38%,#243e6c77,transparent 65%),repeating-linear-gradient(135deg,#131f3d 0 6px,#101b35 6px 12px)}
+main{text-align:center;width:min(100%,360px);word-break:keep-all}
+svg{width:clamp(108px,24vh,172px);display:block;margin:0 auto 12px;filter:drop-shadow(0 5px #0b1329)}
+h1{margin:0;font-size:clamp(39px,11vw,52px);font-weight:1000;line-height:1.13;letter-spacing:-.06em;text-shadow:0 3px #647796,0 6px #0a1028}
+h1 em{display:block;font-style:normal;color:#ffd469;text-shadow:0 3px #b86b34,0 6px #0a1028}
+#stage{font-weight:800;font-size:17px;letter-spacing:-.04em;margin:clamp(24px,6vh,56px) auto 14px}
+#track{background:#080f24;border:3px solid #080f24;outline:2px solid #6d81a3;height:16px;position:relative}
+#track::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 2px),#080f24 calc(5% - 2px) 5%)}
+#bar{height:100%;width:0;background:#ffd469;box-shadow:inset 0 3px #ffeaa5,inset 0 -3px #dc913b}
+.stats{display:flex;justify-content:space-between;font:700 14px/1.4 ui-monospace,monospace;margin:10px 0 0;color:#bdcfee}
+#percent{color:#ffd469}
+#hint{font-size:14px;color:#b6c8e7;margin:22px auto 0;line-height:1.6;min-height:2em}
+button{margin:20px auto 0;padding:13px 36px 17px;background:#ffd469;color:#101b35;line-height:1.3;
+  font-family:inherit;font-weight:900;font-size:18px;cursor:pointer;border:3px solid #080f24;box-shadow:inset 0 -5px #bd7536,0 4px #080f24}
+@media(max-height:460px){svg{display:none}h1{font-size:32px}#hint,#stage{margin-top:14px}}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="부탁이에요 대통령님"></canvas>
+<div id="loading">
+<main>
+<svg viewBox="0 0 88 54" aria-hidden="true" shape-rendering="crispEdges">
+  <path fill="#304e7a" d="M25 7H63V12H70V38H62V44H52V49H36V44H26V38H18V12H25Z"/>
+  <path fill="#ffd469" d="M2 17H27V21H2ZM8 24H27V28H8ZM15 31H27V35H15ZM61 17H86V21H61ZM61 24H80V28H61ZM61 31H73V35H61Z"/>
+  <path fill="#fff1b0" d="M19 2H21V5H24V7H21V10H19V7H16V5H19ZM68 5H70V8H73V10H70V13H68V10H65V8H68ZM23 43H25V46H28V48H25V51H23V48H20V46H23ZM65 42H67V45H70V47H67V50H65V47H62V45H65Z"/>
+  <path fill="#091328" d="M31 3H57V9H60V43H57V49H31V43H28V9H31Z"/>
+  <path fill="#869eba" d="M33 5H55V47H33Z"/><path fill="#edf3fa" d="M33 5H52V7H33ZM33 44H52V46H33Z"/>
+  <path fill="#cc3447" d="M30 11H58V42H30Z"/><path fill="#f85451" d="M30 11H52V42H30Z"/>
+  <path fill="#ff9380" d="M32 12H35V40H32Z"/>
+  <path fill="#fff5d4" d="M30 26H36V24H42V22H48V20H58V27H50V29H44V31H38V33H30Z"/>
+</svg>
+<h1>부탁이에요<em>대통령님</em></h1>
+<p id="stage" role="status">비서실 출근 준비 중</p>
+<div id="transfer">
+  <div id="track" role="progressbar" aria-label="게임 다운로드" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div>
+  <div class="stats"><span id="amount">0 MB</span><span id="percent">0%</span></div>
+</div>
+<p id="hint">게임 화면을 터치하면 소리가 켜져요.</p>
+<a style="font-size:12px;color:#b6c8e7" href="licenses.txt" target="_blank" rel="noopener">제작 리소스 및 라이선스</a>
+<button type="button" id="retry" hidden>다시 시도</button>
+<noscript>브라우저에서 자바스크립트를 허용해 주세요.</noscript>
+</main>
+</div>
+<script src="index.js?v=81e30a00f4085019"></script>
+<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":4726456,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+(function boot(config, assets, version) {
+  const el = id => document.getElementById(id);
+  const total = Object.values(assets).flatMap(asset => asset.chunks).reduce((n, chunk) => n + chunk[1], 0);
+  const mb = n => (n / 1e6).toFixed(1) + ' MB';
+  let downloaded = 0;
+  let failed = false;
+  let watchdog;
+  let cancel;
+  const nativeFetch = window.fetch;
+  el('retry').onclick = () => location.reload();
+
+  function fail(message, error) {
+    if (failed) return;
+    failed = true;
+    clearTimeout(watchdog);
+    if (error) console.error(error);
+    if (cancel) cancel.abort();
+    el('stage').textContent = '게임을 시작할 수 없어요';
+    el('transfer').hidden = true;
+    el('hint').textContent = message;
+    el('retry').hidden = false;
+  }
+  function progress() {
+    clearTimeout(watchdog);
+    watchdog = setTimeout(() => fail('응답이 늦어지고 있어요. 네트워크 연결을 확인하고 다시 시도해 주세요.'), 90000);
+    el('amount').textContent = mb(downloaded) + ' / ' + mb(total);
+    const percent = Math.floor(downloaded * 100 / total);
+    el('percent').textContent = percent + '%';
+    el('bar').style.width = percent + '%';
+    el('track').setAttribute('aria-valuenow', percent);
+    if (downloaded === total) el('stage').textContent = '집무실 문을 여는 중';
+  }
+
+  async function readPart([file, expected]) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const response = await nativeFetch.call(window, file + '?v=' + version, {
+          signal: cancel.signal, cache: attempt ? 'reload' : 'default',
+        });
+        if (!response.ok) throw new Error(file + ' HTTP ' + response.status);
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        if (bytes.length !== expected) throw new Error(file + ' has an unexpected length');
+        downloaded += bytes.length;
+        progress();
+        return bytes;
+      } catch (error) {
+        if (failed || attempt === 2) throw error;
+        await new Promise(resolve => setTimeout(resolve, (attempt + 1) * 500));
+      }
+    }
+  }
+
+  function responseFor(name) {
+    const { chunks, size } = assets[name];
+    let next = 0;
+    const pending = [];
+    // Two downloads per asset, four in total. Deliver only in original order.
+    function schedule() {
+      while (pending.length < 2 && next < chunks.length) {
+        pending.push(readPart(chunks[next++]).catch(error => ({ error })));
+      }
+    }
+    const compressed = new ReadableStream({
+      async pull(controller) {
+        schedule();
+        if (!pending.length) return controller.close();
+        const part = await pending.shift();
+        if (part.error) throw part.error;
+        controller.enqueue(part);
+        schedule();
+      },
+    });
+    const reader = compressed.pipeThrough(new DecompressionStream('gzip')).getReader();
+    let decoded = 0;
+    // Report stream failures even on Godot versions that only catch errors before fetch resolves.
+    const body = new ReadableStream({
+      async pull(controller) {
+        try {
+          const { done, value } = await reader.read();
+          if (done) {
+            if (decoded !== size) throw new Error('Incomplete ' + name);
+            controller.close();
+          } else {
+            decoded += value.length;
+            controller.enqueue(value);
+          }
+        } catch (error) {
+          fail('게임 파일을 끝까지 받지 못했어요. 연결을 확인하고 다시 시도해 주세요.', error);
+          controller.error(error);
+        }
+      },
+      cancel(reason) { return reader.cancel(reason); },
+    });
+    return new Response(body, { headers: {
+      'Content-Type': name.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream',
+      'Content-Length': String(size),
+    } });
+  }
+
+  async function start() {
+    if (location.protocol === 'file:' || !window.isSecureContext) {
+      return fail('게임은 HTTPS 주소에서 열어 주세요. 로컬 테스트는 localhost를 사용해 주세요.');
+    }
+    if (!window.Engine) return fail('게임 실행 파일을 받지 못했어요. 연결을 확인하고 다시 시도해 주세요.');
+    const missing = Engine.getMissingFeatures({ threads: false });
+    if (missing.some(item => item.includes('WebGL2'))) {
+      return fail('WebGL 2를 사용할 수 없어요. 최신 Chrome 또는 Safari에서 열거나 그래픽 가속을 켜 주세요.');
+    }
+    if (missing.length || !window.DecompressionStream || !window.WebAssembly || !window.AbortController) {
+      return fail('브라우저가 게임 실행에 필요한 기능을 지원하지 않아요. 최신 Chrome 또는 Safari에서 열어 주세요.');
+    }
+
+    cancel = new AbortController();
+    const files = new Map(Object.keys(assets).map(name => [new URL(name, document.baseURI).href, name]));
+    window.fetch = async function (input, init) {
+      const url = new URL(input instanceof Request ? input.url : input, document.baseURI);
+      const name = files.get(url.href);
+      if (name) return responseFor(name);
+      return nativeFetch.call(window, input, init);
+    };
+    progress();
+    try {
+      const engine = new Engine({
+        ...config,
+        canvas: el('canvas'),
+        serviceWorker: '',
+        ensureCrossOriginIsolationHeaders: false,
+        persistentPaths: config.persistentPaths || ['/userfs'],
+      });
+      await engine.startGame();
+      if (!failed) {
+        clearTimeout(watchdog);
+        el('loading').remove();
+        el('canvas').focus({ preventScroll: true });
+      }
+    } finally {
+      window.fetch = nativeFetch;
+    }
+  }
+  start().catch(error => fail('게임 준비 중 오류가 발생했어요. 다른 탭을 닫고 다시 시도해 주세요.', error));
+})(GODOT_CONFIG, {"index.wasm":{"size":39514754,"chunks":[["index.wasm0.bin",720000],["index.wasm1.bin",720000],["index.wasm2.bin",720000],["index.wasm3.bin",720000],["index.wasm4.bin",720000],["index.wasm5.bin",720000],["index.wasm6.bin",720000],["index.wasm7.bin",720000],["index.wasm8.bin",720000],["index.wasm9.bin",720000],["index.wasm10.bin",720000],["index.wasm11.bin",720000],["index.wasm12.bin",720000],["index.wasm13.bin",720000],["index.wasm14.bin",73810]]},"index.pck":{"size":4726456,"chunks":[["index.pck0.bin",720000],["index.pck1.bin",720000],["index.pck2.bin",720000],["index.pck3.bin",720000],["index.pck4.bin",720000],["index.pck5.bin",720000],["index.pck6.bin",206472]]}}, '81e30a00f4085019');
+</script>
+</body>
+</html>
