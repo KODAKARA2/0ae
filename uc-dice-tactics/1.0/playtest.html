@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070f1a"><title>전술 시연실 · U.C. DICE TACTICS 1.0</title><link rel="icon" href="mark.svg" type="image/svg+xml">
+<style>
+/* The atlas is embedded once. Glyphs, numbers and information controls stay independent. */
+.ms-profile{
+ --tile-size:min(64px,calc(var(--banner-h,48px) - 4px));
+ position:relative;display:grid;place-items:center;width:100%;height:var(--banner-h,48px);
+ pointer-events:none;isolation:isolate;overflow:hidden;line-height:0;
+ background:radial-gradient(ellipse 56% 160% at 50% 52%,color-mix(in srgb,var(--rim) 19%,transparent),transparent),
+ repeating-linear-gradient(117deg,transparent 0 8px,color-mix(in srgb,var(--rim) 4%,transparent) 8px 10px),
+ linear-gradient(180deg,#071220,#14273a 70%,#081524);
+ box-shadow:inset 0 -1px color-mix(in srgb,var(--rim) 28%,transparent)
+}
+.ms-profile>svg{
+ display:block;width:var(--tile-size);height:var(--tile-size);
+ overflow:hidden;background:#070c1b;border-radius:2px;
+ box-shadow:0 0 0 1px color-mix(in srgb,var(--rim) 64%,#0a101b),0 1px 7px #020514;
+ image-rendering:pixelated
+}
+.ms-sprite{
+ display:block;width:32px;height:32px;background-image:url("media/bb213599f84f04339c63.png");background-repeat:no-repeat;
+ background-size:1256px 576px;image-rendering:pixelated
+}
+.ms-profile[data-palette="aeug"] .ms-sprite{filter:url(#aeug-green)}
+.ms-profile>.head-portrait{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:var(--tile-size);height:var(--tile-size);object-fit:contain;
+ pointer-events:none;image-rendering:auto;filter:drop-shadow(0 1px 1px #0007)
+}
+html:not([data-portrait="pixel"]) .ms-profile[data-hd]>svg{visibility:hidden}
+html[data-portrait="pixel"] .ms-profile>.head-portrait{display:none}
+.ms-profile:before,.ms-profile:after{
+ content:'';position:absolute;top:50%;width:min(17%,42px);height:1px;
+ background:linear-gradient(90deg,var(--rim) 0 14%,transparent 14% 20%,var(--rim) 20% 27%,transparent 27% 34%,color-mix(in srgb,var(--rim) 55%,transparent) 34%,transparent);
+ opacity:.85
+}
+.ms-profile:before{left:calc(50% + var(--tile-size)/2 + 6px)}
+.ms-profile:after{right:calc(50% + var(--tile-size)/2 + 6px);transform:rotate(180deg)}
+.field .enemy .ms-banner.ms-profile svg>g:last-child{transform:none}
+.shade .unitbox>.ms-profile{--banner-h:72px;--tile-size:64px}
+@media(max-width:560px){
+ .field .ms-profile{--tile-size:clamp(26px,calc(var(--banner-h) - 2px),32px)}
+ .field .enemy .ms-profile:before,.field .enemy .ms-profile:after{display:none}
+}
+@media(max-width:359px){
+ .field .enemy .ms-profile>svg{position:relative;right:3px}
+}
+
+*{box-sizing:border-box}
+:root{color-scheme:dark;--cyan:#80efff;--amber:#ffb579;--line:#314157;--dark:#09101b;--mono:Consolas,ui-monospace,monospace}
+body{margin:0;min-height:100svh;line-height:1.55;color:#f0f6ff;background:radial-gradient(ellipse at 15% 0,#11324c,transparent 42%),radial-gradient(ellipse at 90% 33%,#35263470,transparent 50%),#060d17;font-family:'Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;word-break:keep-all}
+body:before{content:'';pointer-events:none;position:fixed;inset:0;background:linear-gradient(#859bb708 1px,transparent 1px),linear-gradient(90deg,#859bb708 1px,transparent 1px);background-size:44px 44px}
+main{position:relative;max-width:1176px;margin:0 auto;padding:22px clamp(16px,4vw,44px) 48px}
+a,button,summary{font:inherit;color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f8f0af;outline-offset:3px}
+nav,.bar,footer,.route,strong{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav{padding-bottom:14px;border-bottom:1px solid var(--line)}
+nav b{font:italic 950 17px/1.1 system-ui,sans-serif;letter-spacing:.01em}
+nav b span{color:var(--cyan)}
+nav b small{font:700 12px var(--mono);letter-spacing:.01em;padding-left:9px;color:#cbe3f6}
+nav a,footer a{font-weight:800;font-size:14px;color:#bcdef6;padding:9px 0}
+header{margin:38px 0 30px}
+.eyebrow{font:700 12px/1.4 var(--mono);letter-spacing:.16em;color:var(--cyan)}
+h1{font-size:clamp(30px,4.8vw,56px);line-height:1.22;letter-spacing:-.058em;margin:.2em 0 .32em}
+h1 span{color:var(--amber)}
+p{margin:0;color:#c3d3e6}
+header p{max-width:720px}
+h3{font-size:17px;letter-spacing:-.03em;margin:0}
+.bar{margin:26px 0 16px;flex-wrap:wrap}
+.bar div{display:flex;gap:6px}
+button{padding:8px 17px;min-height:40px;border-radius:6px;background:#0c1829;border:1px solid var(--line);font-size:14px;font-weight:750;color:#c3d0e1}
+button[aria-pressed=true]{color:var(--cyan);background:#123147;border-color:var(--cyan)}
+button[data-side=zeon][aria-pressed=true]{color:var(--amber);background:#3e2822;border-color:var(--amber)}
+section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+article{--tone:var(--cyan);--fog:#0c273a;position:relative;background:linear-gradient(128deg,var(--fog),#0b1422 65%);border:1px solid #33465c;border-radius:10px;overflow:hidden}
+article[data-group=zeon]{--tone:var(--amber);--fog:#2b1c23}
+article:has(a:hover),article:focus-within{border-color:var(--tone);box-shadow:0 3px 22px #0005}
+article a{display:flex;flex-direction:column;position:relative;padding:18px 16px 14px;min-height:272px;gap:17px}
+article a:after{position:absolute;content:'';top:0;left:16px;width:38px;height:3px;background:var(--tone);transform:skew(-30deg)}
+article a:focus-visible{outline-offset:-4px}
+.route{color:#adc2db;font-size:11px;font-weight:700;white-space:nowrap}
+.route span:first-child{color:var(--tone);font-size:12px}
+.card-title{display:flex;align-items:center;gap:12px}
+.card-title small{font-weight:750;color:#b6c5db;font-size:12px}
+.card-title h2{font-size:clamp(20px,1.85vw,24px);line-height:1.3;margin:1px 0;letter-spacing:-.055em}
+.card-title .ms-profile{flex:none;width:60px;--banner-h:60px;--tile-size:54px;box-shadow:none;border-radius:4px}
+article p{flex:1;font-size:14px;line-height:1.65;letter-spacing:-.018em}
+strong{font-size:14px;color:var(--tone)}
+strong span{font-size:13px;white-space:nowrap}
+details{border-top:1px solid #63789040}
+summary{padding:10px 16px;min-height:42px;font-size:13px;color:#b4c6db;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';float:right;font-size:15px;color:var(--tone)}
+details[open] summary:after{content:'−'}
+details p{padding:0 16px 16px;color:#e2edf9}
+#duel{grid-template-columns:1fr 1fr}
+#duel a{min-height:224px}
+#duel .card-title h2{font-size:27px}
+#duel .route{font-size:13px}
+#duel article{background:repeating-linear-gradient(115deg,transparent 0 9px,#abb6d006 9px 10px),linear-gradient(115deg,var(--fog),#111e2d)}
+[hidden]{display:none!important}
+footer{margin-top:26px;border-top:1px solid var(--line);padding-top:20px;flex-wrap:wrap}
+footer a:last-child{background:var(--cyan);color:#051826;font-size:15px;padding:11px 18px;border-radius:6px}
+footer p{flex-basis:100%;font-size:13px;color:#afc5dc}
+@media(max-width:1030px){section{grid-template-columns:repeat(2,minmax(0,1fr))}article a{min-height:229px}}
+@media(max-width:650px){main{padding-top:10px}nav{padding-bottom:8px}nav b{font-size:14px}nav a{font-size:13px}nav b small{padding-left:5px}header{margin:24px 0 16px}header p{font-size:14px}.bar{margin-top:16px;gap:12px}.bar div{flex:1 1 275px}button{flex:1;padding:7px 10px}section,#duel{grid-template-columns:minmax(0,1fr);gap:12px}article a,#duel a{min-height:0;padding:15px;gap:11px}#duel .card-title h2,.card-title h2{font-size:23px}footer{gap:14px}footer a{font-size:13px}footer a:last-child{padding:9px 11px}h1 span{display:block}}
+</style>
+</head>
+<body>
+<svg id="profile-filters" width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+ <defs><filter id="aeug-green" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feColorMatrix in="SourceGraphic" result="armor" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  16 -16 0 0 -5.45"/>
+  <feColorMatrix in="SourceGraphic" result="green" values=".94 0 0 0 -.235  1.22 0 0 0 .051  1.03 0 0 0 .008  0 0 0 1 0"/>
+  <feComposite in="green" in2="armor" operator="in" result="paint"/>
+  <feComposite in="paint" in2="SourceGraphic" operator="over"/>
+ </filter></defs>
+</svg>
+<main>
+<nav><b><span>U.C.</span> DICE TACTICS <small>VER 1.0</small></b><a href="index.html">타이틀로 ↗</a></nav>
+<header><div class="eyebrow">U.C. 0079 — 0093　/　FIELD EXERCISES</div>
+<h1>주사위 다섯 개, <span>두 개의 전선</span></h1>
+<p>두 진영의 실제 전투를 한 턴씩 체험해 봐. 지온군을 해금하기 전에도 연습할 수 있어. 여기서 내린 결정은 본편 기록에 남지 않아.</p></header>
+<div id="head-duel" class="bar"><h3>같은 시드 173　·　첫 턴에 세 기 격파하기</h3></div>
+<section aria-label="두 진영의 첫 전투" id="duel"><article data-group="efsf" id="op-barrage10">
+   <a href="UCDice-1.0.html?scene=barrage10">
+   <span class="route"><span>연방군　01전</span><span>최초 교전</span></span>
+   <div class="card-title"><span class="ms-banner ms-profile" data-face="15" data-team="a" aria-hidden="true" data-tile="0,35" style="--rim:#80efff"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><g><foreignObject width="32" height="32"><span xmlns="http://www.w3.org/1999/xhtml" class="ms-sprite" style="background-position:-1190px 0px"></span></foreignObject></g></svg></span><div><small>짐 캐논</small><h2>짐 캐논의 일제 포격</h2></div></div>
+   <p>좋은 조준은 남겨 두고 주사위를 다시 굴려. 기본 위력 1인 포격에 두 명이 조준을 보태면 세 기를 한 번에 잡을 수 있어.</p><strong>포격 1 → 4<span>출격 ↗</span></strong></a>
+   <details><summary>조작 힌트</summary><p>3·5번 조준 → 4번 포격 4 → 전체</p></details>
+  </article>
+<article data-group="zeon" id="op-chase10">
+   <a href="UCDice-1.0.html?scene=chase10">
+   <span class="route"><span>지온군　01전</span><span>전초선의 짐 소대</span></span>
+   <div class="card-title"><span class="ms-banner ms-profile" data-face="82" data-team="a" aria-hidden="true" data-tile="0,12" style="--rim:#ffb97f"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><g><foreignObject width="32" height="32"><span xmlns="http://www.w3.org/1999/xhtml" class="ms-sprite" style="background-position:-408px 0px"></span></foreignObject><path fill="#602f3c" d="M0 0h10v9l-3 3H0z"/><text fill="#ffffff" x="5" y="9" text-anchor="middle" font-size="9" font-family="monospace" font-weight="bold">S</text></g></svg></span><div><small>자쿠Ⅱ S형</small><h2>자쿠Ⅱ의 추격전</h2></div></div>
+   <p>첫 주사위 그대로 승부를 걸어. 두 명의 조준을 S형에 모으면 격파할 때마다 다음 표적으로 파고들 수 있어.</p><strong>격투 3 → 7<span>출격 ↗</span></strong></a>
+   <details><summary>조작 힌트</summary><p>3·5번 조준 → 2번 격투 → A·B·C</p></details>
+  </article></section>
+<div class="bar"><h3>전술별 실전 연습</h3><div role="group" aria-label="진영 선택">
+<button data-side="all" aria-pressed="true">전체</button><button data-side="efsf" aria-pressed="false">연방군</button><button data-side="zeon" aria-pressed="false">지온군</button>
+</div></div>
+<section id="cases" aria-label="전술별 실전 연습"><article data-group="efsf" id="op-focus10">
+   <a href="UCDice-1.0.html?scene=focus10">
+   <span class="route"><span>연방군　01전</span><span>최초 교전</span></span>
+   <div class="card-title"><span class="ms-banner ms-profile" data-face="0" data-team="a" aria-hidden="true" data-tile="0,6" style="--rim:#80efff"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><g><foreignObject width="32" height="32"><span xmlns="http://www.w3.org/1999/xhtml" class="ms-sprite" style="background-position:-204px 0px"></span></foreignObject></g></svg></span><div><small>짐</small><h2>집중 사격</h2></div></div>
+   <p>방어 2를 걷어 내고 표식을 남겨. 다음 사격의 위력 2가 3으로 바뀌는 순간을 노려.</p><strong>A 격파<span>출격 ↗</span></strong></a>
+   <details><summary>조작 힌트</summary><p>4번 전체 포격 → 1번 A → 5번 A</p></details>
+  </article>
+<article data-group="efsf" id="op-ammo10">
+   <a href="UCDice-1.0.html?scene=ammo10">
+   <span class="route"><span>연방군　01전</span><span>최초 교전</span></span>
+   <div class="card-title"><span class="ms-banner ms-profile" data-face="15" data-team="a" aria-hidden="true" data-tile="0,35" style="--rim:#80efff"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><g><foreignObject width="32" height="32"><span xmlns="http://www.w3.org/1999/xhtml" class="ms-sprite" style="background-position:-1190px 0px"></span></foreignObject></g></svg></span><div><small>짐 캐논</small><h2>포격과 재장전</h2></div></div>
+   <p>짐 캐논의 포격으로 전열을 흔들어. 사용한 한 면을 다시 살리려면 어느 기체가 필요할까?</p><strong>5면 재장전<span>출격 ↗</span></strong></a>
+   <details><summary>조작 힌트</summary><p>4번 전체 포격 → 5번 · 4번 재장전</p></details>
+  </article>
+<article data-group="zeon" id="op-ztap10">
+   <a href="UCDice-1.0.html?scene=ztap10">
+   <span class="route"><span>지온군　08전</span><span>이탈 함대 엄호</span></span>
+   <div class="card-title"><span class="ms-banner ms-profile" data-face="91" data-team="a" aria-hidden="true" data-tile="0,16" style="--rim:#ffb97f"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><g><foreignObject width="32" height="32"><span xmlns="http://www.w3.org/1999/xhtml" class="ms-sprite" style="background-position:-544px 0px"></span></foreignObject></g></svg></span><div><small>겔구그</small><h2>더블탭</h2></div></div>
+   <p>마지막 한 기만 남았어. 겔구그의 첫 사격과 후속탄이 한 표적에 연달아 꽂혀.</p><strong>3 + 2 피해<span>출격 ↗</span></strong></a>
+   <details><summary>조작 힌트</summary><p>1번 → E · 두 발 확인</p></details>
+  </article>
+<article data-group="zeon" id="op-zslash10">
+   <a href="UCDice-1.0.html?scene=zslash10">
+   <span class="route"><span>지온군　08전</span><span>이탈 함대 엄호</span></span>
+   <div class="card-title"><span class="ms-banner ms-profile" data-face="88" data-team="a" aria-hidden="true" data-tile="1,32" style="--rim:#ffb97f"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><g><foreignObject width="32" height="32"><span xmlns="http://www.w3.org/1999/xhtml" class="ms-sprite" style="background-position:-1088px -34px"></span></foreignObject><path fill="#363145" d="M0 0h10v9l-3 3H0z"/><text fill="#ffffff" x="5" y="9" text-anchor="middle" font-size="9" font-family="monospace" font-weight="bold">R</text></g></svg></span><div><small>고기동형 자쿠Ⅱ</small><h2>더블슬래시</h2></div></div>
+   <p>서로 다른 두 적을 노려. 첫 칼질과 두 번째 칼질의 기본 위력이 같아졌어.</p><strong>B와 C 각 6 피해<span>출격 ↗</span></strong></a>
+   <details><summary>조작 힌트</summary><p>2번 → B → C</p></details>
+  </article>
+<article data-group="zeon" id="op-zpurge10">
+   <a href="UCDice-1.0.html?scene=zpurge10">
+   <span class="route"><span>지온군　18전</span><span>더블린 후송 작전</span></span>
+   <div class="card-title"><span class="ms-banner ms-profile" data-face="124" data-team="a" aria-hidden="true" data-tile="4,5" style="--rim:#ffb97f"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><g><foreignObject width="32" height="32"><span xmlns="http://www.w3.org/1999/xhtml" class="ms-sprite" style="background-position:-170px -136px"></span></foreignObject></g></svg></span><div><small>즈사</small><h2>긴급 퍼지</h2></div></div>
+   <p>즈사의 미사일 부스터를 떼면 강한 포격을 잃는 대신 방어할 수 있어. 취소하고 두 결과를 비교해 봐.</p><strong>포격 5 → 방어 4<span>출격 ↗</span></strong></a>
+   <details><summary>조작 힌트</summary><p>4번 퍼지 → 분리 확정 → 행동 취소</p></details>
+  </article>
+<article data-group="zeon" id="op-zwave10">
+   <a href="UCDice-1.0.html?scene=zwave10">
+   <span class="route"><span>지온군　06전</span><span>트링턴 보급로</span></span>
+   <div class="card-title"><span class="ms-banner ms-profile" data-face="90" data-team="a" aria-hidden="true" data-tile="0,12" style="--rim:#ffb97f"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><g><foreignObject width="32" height="32"><span xmlns="http://www.w3.org/1999/xhtml" class="ms-sprite" style="background-position:-408px 0px"></span></foreignObject><path fill="#34354b" d="M0 0h13v9l-3 3H0z"/><text fill="#ffffff" x="6.5" y="9" text-anchor="middle" font-size="9" font-family="monospace" font-weight="bold">E3</text></g></svg></span><div><small>자쿠 플리퍼</small><h2>증원 차단</h2></div></div>
+   <p>적이 원군을 부르고 있어. 자쿠 플리퍼의 수리 주사위로 지원 통신을 끊을 수 있어.</p><strong>증원 저지<span>출격 ↗</span></strong></a>
+   <details><summary>조작 힌트</summary><p>5번 → 정비·교란 → A 증원 차단</p></details>
+  </article>
+<article data-group="zeon" id="op-zenemy10">
+   <a href="UCDice-1.0.html?scene=zenemy10">
+   <span class="route"><span>지온군　19전</span><span>코어 3의 포화</span></span>
+   <div class="card-title"><span class="ms-banner ms-profile" data-face="90" data-team="a" aria-hidden="true" data-tile="0,12" style="--rim:#ffb97f"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><g><foreignObject width="32" height="32"><span xmlns="http://www.w3.org/1999/xhtml" class="ms-sprite" style="background-position:-408px 0px"></span></foreignObject><path fill="#34354b" d="M0 0h13v9l-3 3H0z"/><text fill="#ffffff" x="6.5" y="9" text-anchor="middle" font-size="9" font-family="monospace" font-weight="bold">E3</text></g></svg></span><div><small>자쿠 플리퍼</small><h2>전자전</h2></div></div>
+   <p>2번 기체에 두 사선이 겹쳐. 적 하나의 조준을 돌려서 집중 사격을 끊어 봐.</p><strong>예상 HP 1 → 9<span>출격 ↗</span></strong></a>
+   <details><summary>조작 힌트</summary><p>5번 → 정비·교란 → A 록온을 3번으로</p></details>
+  </article>
+<article data-group="zeon" id="op-zallout10">
+   <a href="UCDice-1.0.html?scene=zallout10">
+   <span class="route"><span>지온군　08전</span><span>이탈 함대 엄호</span></span>
+   <div class="card-title"><span class="ms-banner ms-profile" data-face="86" data-team="a" aria-hidden="true" data-tile="0,12" style="--rim:#ffb97f"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><g><foreignObject width="32" height="32"><span xmlns="http://www.w3.org/1999/xhtml" class="ms-sprite" style="background-position:-408px 0px"></span></foreignObject><path fill="#434f52" d="M0 0h13v9l-3 3H0z"/><text fill="#ffffff" x="6.5" y="9" text-anchor="middle" font-size="9" font-family="monospace" font-weight="bold">FS</text></g></svg></span><div><small>자쿠Ⅱ F형 저격수</small><h2>총공격</h2></div></div>
+   <p>마지막 적의 HP는 9. 표식을 먼저 남기고 더블탭을 쓰면 승리할 수 있어. 한 번에 되돌려 비교해 봐.</p><strong>한 행동으로 승리<span>출격 ↗</span></strong></a>
+   <details><summary>조작 힌트</summary><p>총공격 → 승리 → 마지막 행동 취소</p></details>
+  </article></section>
+<footer><a href="UCDice-1.0.html?room=practice">전체 연습실</a><a href="UCDice-1.0.html?school=1">전술학교</a><a href="index.html">캠페인 시작 ↗</a>
+<p>본편 지온군은 연방군 25전 완주 후 열려. 0.9 완주 기록이 있으면 같은 브라우저에서 바로 선택할 수 있어. 본편 저장은 진영별로 나뉘어.</p></footer>
+</main>
+<script>
+const choices=document.querySelectorAll('[data-side]')
+for(const item of choices)item.onclick=()=>{
+ for(const b of choices)b.setAttribute('aria-pressed',String(item===b))
+ for(const article of document.querySelectorAll('#cases article'))article.hidden=item.dataset.side!=='all'&&item.dataset.side!==article.dataset.group
+}
+</script>
+</body></html>
